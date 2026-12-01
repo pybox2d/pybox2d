@@ -9,16 +9,24 @@ https://github.com/pybox2d/pybox2d
 How to get it
 -------------
 
-pybox2d is available on conda-forge with the package name `pybox2d`.
-To create a new conda environment with pybox2d, run the following:
+pybox2d is available on PyPI under the package name `Box2D` and on conda-forge
+under the package name `pybox2d`:
 
 ```bash
-$ conda create -n pybox2d -c conda-forge python=3.6 pybox2d
+$ pip install Box2D
+```
+
+Or with conda:
+
+```bash
+$ conda create -n pybox2d -c conda-forge pybox2d
 $ conda activate pybox2d
 ```
 
-Recent builds should be available for Windows, Linux, and OS X, with Python
-3.6, 3.7, and 3.8.
+Prebuilt wheels on PyPI and packages on conda-forge are available for Windows,
+Linux, and OS X. Note that third-party repackagings such as `box2d-py` (used by
+`gymnasium[box2d]`) are separate from this repository and do not include
+`Box2D.examples`.
 
 What is it?
 -----------
@@ -30,7 +38,7 @@ prismatic, wheel, etc.).
 Getting Started
 ---------------
 For building instructions, see [INSTALL.md](INSTALL.md). Check out the testbed
-[examples](examples) to see what pybox2d can do. Then take a
+[examples](library/Box2D/examples) to see what pybox2d can do. Then take a
 look at the 
 [getting started manual](https://github.com/pybox2d/pybox2d/wiki/manual)
 located on the pybox2d wiki.
@@ -44,7 +52,9 @@ Testbed examples
 ----------------
 
 You can browse the testbed examples on GitHub
-[here](https://github.com/pybox2d/pybox2d/tree/master/library/Box2D/examples)
+[here](https://github.com/pybox2d/pybox2d/tree/master/library/Box2D/examples).
+Make sure you have installed the official `Box2D` (PyPI) or `pybox2d`
+(conda-forge) package so `Box2D.examples` is available.
 
 1. Install a backend such as pygame or pyglet to use as a renderer.
 
@@ -104,11 +114,10 @@ You can browse the testbed examples on GitHub
     $ python -m Box2D.examples.web
     ```
 
-These framework examples are included in the distribution, but they are also
-written in a way such that you can copy the `examples` directly and modify them
-yourself.
-
-For example, the following would be possible:
+These framework examples are included in the distribution, and with `Box2D`
+installed you can also copy and run individual example scripts directly (note
+that copied scripts still import `Box2D.examples.framework` from your installed
+`Box2D` package):
 
 ```bash
 $ git clone https://github.com/pybox2d/pybox2d pybox2d
