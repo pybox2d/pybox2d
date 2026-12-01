@@ -243,9 +243,14 @@ class FrameworkBase(b2ContactListener):
 
             if settings.drawContactNormals:
                 for point in self.points:
-                    p1 = renderer.to_screen(point['position'])
-                    p2 = renderer.axisScale * point['normal'] + p1
-                    renderer.DrawSegment(p1, p2, self.colors['contact_normal'])
+                    if point['state'] in (b2_addState, b2_persistState):
+                        p1 = renderer.to_screen(point['position'])
+                        p2 = renderer.to_screen(
+                            b2Vec2(point['position']) + point['normal']
+                        )
+                        renderer.DrawSegment(
+                            p1, p2, self.colors['contact_normal']
+                        )
 
             renderer.EndDraw()
             t_draw = time() - t_draw
@@ -458,13 +463,14 @@ class FrameworkBase(b2ContactListener):
         worldManifold = contact.worldManifold
 
         # TODO: find some way to speed all of this up.
+        point_count = min(manifold.pointCount, len(state2))
         self.points.extend([dict(fixtureA=contact.fixtureA,
                                  fixtureB=contact.fixtureB,
                                  position=worldManifold.points[i],
                                  normal=worldManifold.normal.copy(),
                                  state=state2[i],
                                  )
-                            for i, point in enumerate(state2)])
+                            for i in range(point_count)])
 
     # These can/should be implemented in the test subclass: (Step() also if necessary)
     # See empty.py for a simple example.
